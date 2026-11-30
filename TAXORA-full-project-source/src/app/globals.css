@@ -10,3 +10,23 @@ a { color: inherit; text-decoration: none; }
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border-radius: 10px; padding: 11px 16px; background: linear-gradient(110deg,#6d4aff,#2878e8); color: white; font-weight: 700; transition: .2s; }
 .btn:hover { filter: brightness(1.12); transform: translateY(-1px); }
 .muted { color: #9ba6c7; }
+
+/* Subtle purple/blue liquid spotlight that follows a fine-pointer cursor. */
+.liquid-cursor-reveal {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 280ms ease;
+  background:
+    radial-gradient(230px circle at var(--liquid-cursor-x, 50%) var(--liquid-cursor-y, 50%), rgba(124, 82, 255, .16), transparent 68%),
+    radial-gradient(360px circle at var(--liquid-cursor-x, 50%) var(--liquid-cursor-y, 50%), rgba(38, 133, 255, .09), transparent 72%);
+  mix-blend-mode: screen;
+  filter: saturate(1.15);
+}
+.has-liquid-pointer .liquid-cursor-reveal { opacity: 1; }
+
+@media (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) {
+  .liquid-cursor-reveal { display: none; }
+}
